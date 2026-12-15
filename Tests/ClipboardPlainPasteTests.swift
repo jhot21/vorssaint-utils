@@ -14,9 +14,27 @@ enum ClipboardPlainPasteTests {
         func disabled(_ value: Bool) -> Self {
             Item(title: title, enabled: !value, perform: perform)
         }
+        // Shortcuts only matter to the real SwiftUI menu.
+        struct Key: ExpressibleByStringLiteral {
+            static let `return` = Key(stringLiteral: "return")
+            static let upArrow = Key(stringLiteral: "up")
+            static let downArrow = Key(stringLiteral: "down")
+            static let delete = Key(stringLiteral: "delete")
+            init(stringLiteral value: String) {}
+        }
+        struct Modifiers: OptionSet {
+            let rawValue: Int
+            static let command = Modifiers(rawValue: 1)
+            static let option = Modifiers(rawValue: 2)
+        }
+        func keyboardShortcut(_ key: Key, modifiers: Modifiers) -> Self { self }
     }
     @resultBuilder enum MenuBuilder {
-        static func buildBlock(_ items: Item...) -> [Item] { items }
+        static func buildExpression(_ item: Item) -> [Item] { [item] }
+        static func buildBlock(_ groups: [Item]...) -> [Item] { groups.flatMap { $0 } }
+        static func buildOptional(_ group: [Item]?) -> [Item] { group ?? [] }
+        static func buildEither(first group: [Item]) -> [Item] { group }
+        static func buildEither(second group: [Item]) -> [Item] { group }
     }
     struct Menu {
         enum Role { case destructive }
@@ -28,6 +46,8 @@ enum ClipboardPlainPasteTests {
         var s: Strings { Strings.localized(language) }
         var text: ClipboardFeatureStrings { FeatureStrings.clipboard(language) }
         let canReorderEntries = true
+        let pasteAfterSelect = true
+        struct LinkRouterService { static let shared = Self(); let isFeatureOn = false }
         func Button(_ title: String, role: Role? = nil, action: @escaping () -> Void) -> Item {
             Item(title: title, perform: action)
         }

@@ -418,11 +418,7 @@ enum FeatureCatalogTests {
 
         // MARK: Features hub catalog
 
-<<<<<<< HEAD
-        suite.expect(AppFeature.allCases.count == 85, "feature catalog has 85 features")
-=======
-        suite.expect(AppFeature.allCases.count == 81, "feature catalog has 81 features")
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
+        suite.expect(AppFeature.allCases.count == 86, "feature catalog has 86 features")
         suite.expect(Set(AppFeature.allCases.map(\.rawValue)).count == AppFeature.allCases.count,
                "feature ids are unique")
         suite.expect(AppFeature.allCases.map(\.rawValue) == [

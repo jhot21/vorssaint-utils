@@ -162,7 +162,6 @@ write_swift_output_file_map() {
     } > "$output_file"
 }
 
-<<<<<<< HEAD
 # Content hash of an output's inputs, used to skip rebuilding a helper whose
 # sources have not changed. `recipe` carries the compiler flags, target and SDK
 # so a flag or SDK change invalidates the cache too.
@@ -184,7 +183,8 @@ step_is_current() {
 record_step() {
     local output="$1" recipe="$2"; shift 2
     inputs_signature "$recipe" "$@" > "${output}.stamp"
-=======
+}
+
 sign_finder_new_file_extension() {
     local extension="$1/Contents/PlugIns/VorssaintFinderNewFile.appex"
     local identity="$2"
@@ -197,7 +197,6 @@ sign_finder_new_file_extension() {
         /usr/bin/codesign "${options[@]}" "$extension"
     fi
     /usr/bin/codesign --verify --strict "$extension"
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
 }
 
 finalize_installed_bundle_after_child() {
@@ -380,7 +379,6 @@ if (( TEST )); then
     mkdir -p "$TEST_OBJECT_DIR"
     TEST_SOURCES=(
         Sources/Vorssaint/Services/Media/MediaSupport.swift
-<<<<<<< HEAD
         Sources/Vorssaint/Services/LinkRouter/LinkCanonical.swift
         Sources/Vorssaint/Services/LinkRouter/RedirectWrappers.swift
         Sources/Vorssaint/Services/LinkRouter/ShortenerHosts.swift
@@ -404,12 +402,10 @@ if (( TEST )); then
         Sources/Vorssaint/Services/LinkRouter/ReorderSupport.swift
         Sources/Vorssaint/Core/LinkRouterStrings.swift
         Sources/Vorssaint/Core/LinkTransformStrings.swift
-=======
         Sources/Vorssaint/Services/EventTapSupport.swift
         Sources/Vorssaint/Services/MainThreadGate.swift
         Sources/Vorssaint/Services/MainHandledTap.swift
         Sources/Vorssaint/Services/EventTap.swift
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
         Sources/Vorssaint/Core/QuitProtectionSupport.swift
         Sources/Vorssaint/Core/QuitProtectionStrings.swift
         Sources/Vorssaint/Core/CalendarPermissionReader.swift
@@ -824,7 +820,15 @@ swiftc "${APP_OPTIMIZATION_FLAGS[@]}" -incremental -enable-batch-mode -j "$(sysc
     "${APP_SOURCES[@]}" "${GIF_CODEC_OBJECTS[@]}" -o "build/$EXECUTABLE"
 xcrun dyld_info -imports "build/$EXECUTABLE" | awk -f Tests/AudioTapImports.awk
 
-<<<<<<< HEAD
+echo "▸ Compiling Finder New File extension…"
+swiftc -O -parse-as-library -application-extension -emit-executable \
+    -target "$TARGET" -sdk "$SDK" "${SDK_COMPAT_FLAGS[@]}" "${BUILD_VARIANT_FLAGS[@]}" \
+    Sources/FinderNewFileExtension/FinderNewFileExtension.swift \
+    Sources/Vorssaint/Core/FinderNewFileSupport.swift \
+    Sources/Vorssaint/Core/FinderNewFileStrings.swift \
+    -framework AppKit -framework FinderSync -Xlinker -e -Xlinker _NSExtensionMain \
+    -o build/VorssaintFinderNewFile
+
 # The helper, adapter and icon are separate `swiftc` invocations that used to be
 # rebuilt on every run. Each is skipped when the contents of its inputs (and the
 # flags that shape it) are unchanged since the last successful build.
@@ -847,27 +851,6 @@ else
     "build/$FAN_HELPER_ID" --selftest
     record_step "build/$FAN_HELPER_ID" "$FAN_HELPER_RECIPE" "${FAN_HELPER_SOURCES[@]}"
 fi
-=======
-echo "▸ Compiling Finder New File extension…"
-swiftc -O -parse-as-library -application-extension -emit-executable \
-    -target "$TARGET" -sdk "$SDK" "${SDK_COMPAT_FLAGS[@]}" "${BUILD_VARIANT_FLAGS[@]}" \
-    Sources/FinderNewFileExtension/FinderNewFileExtension.swift \
-    Sources/Vorssaint/Core/FinderNewFileSupport.swift \
-    Sources/Vorssaint/Core/FinderNewFileStrings.swift \
-    -framework AppKit -framework FinderSync -Xlinker -e -Xlinker _NSExtensionMain \
-    -o build/VorssaintFinderNewFile
-
-echo "▸ Compiling protected fan helper…"
-swiftc -O -target "$TARGET" -sdk "$SDK" "${SDK_COMPAT_FLAGS[@]}" "${BUILD_VARIANT_FLAGS[@]}" \
-    Sources/Vorssaint/Services/FanControl/FanControlSupport.swift \
-    Sources/Vorssaint/Services/FanControl/FanControlXPC.swift \
-    Sources/Vorssaint/Services/SystemMonitor/SMCClient.swift \
-    Sources/Vorssaint/Services/Metrics/TemperatureSensorSelector.swift \
-    Sources/Vorssaint/Services/FanControl/FanControlHardware.swift \
-    Sources/FanControlHelper/main.swift \
-    -o "build/$FAN_HELPER_ID"
-"build/$FAN_HELPER_ID" --selftest
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
 
 NOW_PLAYING_SOURCES=(
     Sources/NowPlayingAdapter/NowPlayingAdapter.swift

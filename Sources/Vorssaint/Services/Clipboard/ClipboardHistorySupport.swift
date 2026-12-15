@@ -1432,7 +1432,6 @@ enum ClipboardHistoryImageSupport {
     }
 }
 
-<<<<<<< HEAD
 /// Decides whether a history entry gets an "Open in Browser" menu item. It
 /// runs only when a menu is built for one entry, never across the list.
 enum ClipboardLinkSupport {
@@ -1444,7 +1443,9 @@ enum ClipboardLinkSupport {
         let trimmed = entry.text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed.count <= maxLength, !trimmed.contains(where: \.isNewline) else { return nil }
         return CommandBarLinks.typedURL(trimmed)
-=======
+    }
+}
+
 /// The color a card's header takes from the app a copy came from: the
 /// average of the icon's saturated, visible pixels, kept dark enough that
 /// white text stays readable on it. Pure math over RGBA bytes, so the view
@@ -1502,6 +1503,5 @@ enum ClipboardCardTint {
             return value <= 0.0031308 ? value * 12.92 : 1.055 * pow(value, 1 / 2.4) - 0.055
         }
         return RGB(red: encoded(red), green: encoded(green), blue: encoded(blue))
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
     }
 }

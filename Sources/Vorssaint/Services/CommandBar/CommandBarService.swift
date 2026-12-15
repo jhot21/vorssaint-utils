@@ -1485,12 +1485,6 @@ final class CommandBarService: ObservableObject {
     private var micMuteChanges: AnyCancellable?
 
     private func rebuildCatalog(index: Bool = true) {
-<<<<<<< HEAD
-        catalog = CommandBarCatalog.build(automationDenied: finderAutomationDenied,
-                                          chromeBookmarks: chromeBookmarks.cachedBookmarks,
-                                          firefoxBookmarks: firefoxBookmarks.cachedBookmarks,
-                                          safariBookmarks: safariBookmarks.cachedBookmarks)
-=======
         if isVisible && AppFeature.micMute.isAvailable {
             if micMuteChanges == nil {
                 let mic = MicMuteService.shared
@@ -1504,8 +1498,10 @@ final class CommandBarService: ObservableObject {
         } else {
             micMuteChanges = nil
         }
-        catalog = CommandBarCatalog.build(automationDenied: finderAutomationDenied)
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
+        catalog = CommandBarCatalog.build(automationDenied: finderAutomationDenied,
+                                          chromeBookmarks: chromeBookmarks.cachedBookmarks,
+                                          firefoxBookmarks: firefoxBookmarks.cachedBookmarks,
+                                          safariBookmarks: safariBookmarks.cachedBookmarks)
         // The emoji rows are most of the pool and depend on nothing the
         // catalog's other rebuild triggers touch, so they are kept until one
         // of their own inputs moves. Assigning them again would also drop

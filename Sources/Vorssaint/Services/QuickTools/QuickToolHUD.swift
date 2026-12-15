@@ -51,7 +51,7 @@ enum QuickToolHUD {
                                              detail: detail,
                                              openURL: openURL,
                                              layout: layout) {
-            if let openURL { NSWorkspace.shared.open(openURL) }
+            if let openURL { LinkOpener.open(openURL) }
             dismiss()
         }
         present(AnyView(content), dismissAfter: 5, acceptsMouse: true, collapses: true)

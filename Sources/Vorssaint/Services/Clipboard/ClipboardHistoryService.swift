@@ -734,31 +734,13 @@ final class ClipboardHistoryService: ObservableObject {
     }
 
     func copyQuickEntry(_ entry: ClipboardHistoryEntry) {
-<<<<<<< HEAD
-        let target = pasteTargetApp
-        let shouldPaste = pasteAfterSelectEnabled
-        hideHistoryWindow()
-        pasteTargetApp = nil
-        copy(entry) { [weak self] copied in
-            guard copied else {
-                NSSound.beep()
-                return
-            }
-            guard shouldPaste else { return }
-            self?.pasteIntoPreviousApp(target)
-        }
-=======
         copyQuickEntries([entry])
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
     }
 
     func copyQuickEntries(_ selectedEntries: [ClipboardHistoryEntry]) {
         let target = pasteTargetApp
-<<<<<<< HEAD
         let shouldPaste = pasteAfterSelectEnabled
-=======
         let presentation = quickWindowPresentationID
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
         hideHistoryWindow()
         pasteTargetApp = nil
         copyRecordingChangeCount(selectedEntries) { [weak self] changeCount in
@@ -766,12 +748,8 @@ final class ClipboardHistoryService: ObservableObject {
                 NSSound.beep()
                 return
             }
-<<<<<<< HEAD
             guard shouldPaste else { return }
-            self?.pasteIntoPreviousApp(target)
-=======
             self?.pasteIntoPreviousApp(target, presentation: presentation, changeCount: changeCount)
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
         }
     }
 

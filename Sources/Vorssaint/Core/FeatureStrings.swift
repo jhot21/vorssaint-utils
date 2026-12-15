@@ -596,8 +596,8 @@ struct ClipboardFeatureStrings {
     let autoClearOnScreenLock: String
     let autoClearCaption: String
     let deleteSelectedFormat: String
-    let pasteAfterSelect: String
-    let pasteAfterSelectCaption: String
+    var pasteAfterSelect: String = "Paste after selecting"
+    var pasteAfterSelectCaption: String = "Selecting an entry also pastes it into the previous app. Turn this off to only copy it to the clipboard."
     let menuBarPreview: String
     let menuBarPreviewCaption: String
     let menuBarPreviewLength: String

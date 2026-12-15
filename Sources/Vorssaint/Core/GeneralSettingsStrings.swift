@@ -32,7 +32,7 @@ struct GeneralSettingsStrings {
     let sectionUtilities: String
     let sectionControls: String
     let sectionToggles: String
-    let sectionCalendar: String
+    var sectionCalendar: String = "Month view and your upcoming appointments."
 }
 
 extension FeatureStrings {

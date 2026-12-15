@@ -133,6 +133,8 @@ enum ClipboardFeatureTests {
         var quickWindowPresentationID = UUID()
         var quickSelectionID: UUID?
         var quickSelectionIsVisible = false
+        func openInBrowser(_ entry: ClipboardHistoryEntry) {}
+        var pasteAfterSelectEnabled = true
         var pasteTargetApp: App?
         var copiedCardIDs: [UUID] = []
         var isRunning = true

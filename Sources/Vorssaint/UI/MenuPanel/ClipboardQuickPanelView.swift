@@ -723,16 +723,12 @@ private struct QuickEntryView: View, Equatable {
             }
             .lineLimit(1)
             Spacer(minLength: 4)
-<<<<<<< HEAD
-            entryTrailing(entry, shortcutIndex: shortcutIndex, isHovered: isHovered, isSelected: isSelected)
-=======
             if isHovered {
                 cardHoverActions
                     .padding(.trailing, 5)
             } else {
                 cardHeaderIcon
             }
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
         }
         .foregroundStyle(.white)
         .padding(.leading, 11)
@@ -1136,6 +1132,10 @@ private struct QuickEntryView: View, Equatable {
                 history.copyQuickEntry(entry)
             }
             .keyboardShortcut(.return, modifiers: [])
+            Button(l10n.s.pastePlainName) {
+                history.pasteQuickEntryAsPlainText(entry, presentation: presentationID)
+            }
+            .disabled(!history.canPastePlainText(entry, presentation: presentationID))
             Button(text.copy) {
                 history.copyOnlyQuickEntry(entry)
             }
@@ -1146,19 +1146,10 @@ private struct QuickEntryView: View, Equatable {
             }
             .keyboardShortcut(.return, modifiers: [])
         }
-<<<<<<< HEAD
         if ClipboardLinkSupport.routableURL(for: entry, routerOn: LinkRouterService.shared.isFeatureOn) != nil {
             Button(FeatureStrings.linkRouter(l10n.language).openInBrowser) {
                 history.openInBrowser(entry)
             }
-=======
-        Button(l10n.s.pastePlainName) {
-            history.pasteQuickEntryAsPlainText(entry, presentation: presentationID)
-        }
-        .disabled(!history.canPastePlainText(entry, presentation: presentationID))
-        Button(text.copy) {
-            history.copyOnlyQuickEntry(entry)
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
         }
         Button(text.previewLabel) {
             history.previewQuickEntry(entry)
@@ -1167,11 +1158,8 @@ private struct QuickEntryView: View, Equatable {
         Button(entry.isPinned ? text.unpin : text.pin) {
             history.togglePin(entry)
         }
-<<<<<<< HEAD
         .keyboardShortcut("p", modifiers: [.option])
-=======
         Button(entry.note == nil ? text.addNote : text.editNote) { history.promptNote(for: entry) { history.historyWindow } }
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
         Button(text.moveUp) {
             history.move(entry, .up)
         }

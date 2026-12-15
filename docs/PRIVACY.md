@@ -23,7 +23,6 @@ Recent Captures keeps up to 12 screenshots, within a 256 MB limit, in the app's 
 
 When a feature needs a macOS permission such as Accessibility, Screen Recording or Microphone, that access is used only for the feature it belongs to. Captured content leaves the Mac only when you explicitly share it, from the Share menu or with a temporary link, and the audio of apps you route to AirPlay goes only to the speaker you pick on your local network. The [permissions guide](PERMISSIONS.md) breaks down each permission.
 
-<<<<<<< HEAD
 When the Command Bar's Chrome Bookmarks source is on, it reads Chrome's own local bookmark and profile files to make them searchable; nothing about them is sent anywhere, and turning the source off in Settings stops it from reading those files at all.
 
 When the Command Bar's Firefox Bookmarks source is on, it reads Firefox's own local bookmark and profile files to make them searchable; nothing about them is sent anywhere, and turning the source off in Settings stops it from reading those files at all.
@@ -33,9 +32,8 @@ When the Command Bar's Safari Bookmarks source is on, it reads Safari's own loca
 When the Link Router is on and Vorssaint is your default browser, it sees the address of each link you click only to decide where to open it. It never stores, logs or sends those addresses, except that when Unshorten runs, Vorssaint sends a short link to its own shortener (see below); only your rules and browser preferences are saved, in the app's local storage on your Mac.
 
 Unshorten is off unless you turn it on, for one link in the picker, as a default, or in a rule. When it runs on a link from a known shortener, Vorssaint asks that shortener where the link goes, always over https and without cookies or a referrer, and stops at the redirect, so the destination is never contacted. The shortener still sees the request (your IP address, the time, and a generic browser user agent) and may count it as a click, and the network can see the shortener's DNS name and TLS server name, but not the path, because the lookup is always made over https. Resolved links are remembered in memory until you quit and are never written to disk.
-=======
+
 Manual audio recording uses only the sound sources you select. Microphone-only recording asks for microphone access and does not start screen capture or input tracking. Recording Mac sound uses ScreenCaptureKit and the recorder's existing Core Audio tap selection, with the corresponding macOS recording permissions. Audio-only files are saved locally, with one AAC track per selected source: `.m4a` for one source, or audio-only `.mov` with labelled tracks for both sources. If a selected source supplies no audio buffers, any audio received from the other source is saved with a warning; a take with no audio at all fails. Audio recordings bypass the video editor and do not upload automatically. The recording indicator provides Pause, Resume and Stop; stopping releases the capture sources. Recent captures stores the saved path rather than a second audio copy. Audio that could not be saved remains in the app’s private local recording folder across relaunches and ordinary cleanup. In Screen Recorder settings, you can save or delete these recordings. If an audio device changes during audio-only recording, recording stops with a notification and preserves the recorded part; start another recording to use the new device.
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
 
 ## Optional notch features
 

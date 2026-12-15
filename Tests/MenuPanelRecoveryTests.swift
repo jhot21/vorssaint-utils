@@ -150,11 +150,7 @@ enum MenuPanelRecoveryTests {
         func setMicBadgeHeld(_ value: Bool) { held = value }
     }
     typealias MetricDetailKind = String
-<<<<<<< HEAD
-    struct MenuBarMetric { let detailKind: String? }
-=======
-    struct MenuBarMetric: Equatable { let detailKind: String }
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
+    struct MenuBarMetric: Equatable { let detailKind: String? }
     enum Module { case system }
     enum NotchSupport {
         static func routesAppPanel() -> Bool { false }

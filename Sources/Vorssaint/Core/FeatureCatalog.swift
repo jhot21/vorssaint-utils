@@ -512,12 +512,8 @@ extension AppFeature {
              .connectedDevices:
             return true
         case .focusFollowsMouse, .scrollHorizontal, .scrollZoom, .linearScroll, .scrollSpeed, .diskImageInstaller, .audioPriority,
-<<<<<<< HEAD
-             .wallpaper, .killProcess, .portManager, .fanControl, .notchMascot, .spacesOrder, .quitApps,
+             .wallpaper, .killProcess, .portManager, .fanControl, .notchMascot, .spacesOrder, .quitApps, .finderNewFile,
              .calendar, .menuBarDate, .meetingJoin, .menuBarNextMeeting, .linkRouter:
-=======
-             .wallpaper, .killProcess, .portManager, .fanControl, .notchMascot, .spacesOrder, .quitApps, .finderNewFile:
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
             return false
         }
     }

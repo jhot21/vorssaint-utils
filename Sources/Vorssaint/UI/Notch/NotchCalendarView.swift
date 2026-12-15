@@ -351,7 +351,7 @@ struct NotchCalendarView: View {
 
     private func joinMeeting(_ event: NotchCalendarEvent) {
         guard let url = event.meetingURL else { return }
-        NSWorkspace.shared.open(url)
+        LinkOpener.open(url)
     }
 }
 

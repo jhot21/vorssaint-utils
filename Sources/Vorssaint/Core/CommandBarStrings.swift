@@ -113,13 +113,13 @@ struct CommandBarFeatureStrings {
     let kindLink: String
     let linkSearchHint: String
     let linksTitle: String
-    let sourceChromeBookmarks: String
-    let kindBookmark: String
-    let chromeBookmarksNotInstalled: String
-    let sourceFirefoxBookmarks: String
-    let firefoxBookmarksNotInstalled: String
-    let sourceSafariBookmarks: String
-    let safariBookmarksFDAReason: String
+    var sourceChromeBookmarks: String = "Chrome Bookmarks"
+    var kindBookmark: String = "Bookmark"
+    var chromeBookmarksNotInstalled: String = "Chrome isn’t installed on this Mac."
+    var sourceFirefoxBookmarks: String = "Firefox Bookmarks"
+    var firefoxBookmarksNotInstalled: String = "Firefox isn’t installed on this Mac."
+    var sourceSafariBookmarks: String = "Safari Bookmarks"
+    var safariBookmarksFDAReason: String = "Command Bar needs Full Disk Access to search your Safari bookmarks."
     let linksEmpty: String
     let linkDestinationLabel: String
     let linkKindLink: String
@@ -155,10 +155,10 @@ struct CommandBarFeatureStrings {
     let linkKindScript: String
     let scriptHint: String
     let scriptRunsWithoutArgument: String
-    let scriptSplitsArgument: String
-    let scriptDefaultArgumentsLabel: String
-    let scriptDefaultArgumentsBefore: String
-    let scriptDefaultArgumentsAfter: String
+    var scriptSplitsArgument: String = "Split what’s typed into separate arguments"
+    var scriptDefaultArgumentsLabel: String = "Default arguments"
+    var scriptDefaultArgumentsBefore: String = "Before"
+    var scriptDefaultArgumentsAfter: String = "After"
     let scriptRunsDirectly: String
     let scriptRunFailed: String
     let scriptSearchHint: String

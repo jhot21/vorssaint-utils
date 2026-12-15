@@ -27,6 +27,13 @@ enum CommandBarMicMuteTests {
         static func area(_ feature: AppFeature) -> String { "Microphone tools" }
         static func roleShortcut(_ role: AppFeature) -> GlobalShortcut? { nil }
         static func emojiEntries(bar: CommandBarFeatureStrings) -> [CommandBarEntry] { [] }
+        // The bookmark sources are irrelevant to the microphone rows.
+        static func build<Chrome, Firefox, Safari>(automationDenied: Bool,
+                                                   chromeBookmarks: [Chrome],
+                                                   firefoxBookmarks: [Firefox],
+                                                   safariBookmarks: [Safari]) -> [CommandBarEntry] {
+            build(automationDenied: automationDenied)
+        }
     }
 
     final class Bar {
@@ -47,6 +54,10 @@ enum CommandBarMicMuteTests {
             let accessibility: Bool
         }
         let finderAutomationDenied = false
+        struct BookmarkSource { let cachedBookmarks: [Int] = [] }
+        let chromeBookmarks = BookmarkSource()
+        let firefoxBookmarks = BookmarkSource()
+        let safariBookmarks = BookmarkSource()
         var catalog: [CommandBarEntry] = []
         var builtEmojiInputs: EmojiInputs?
         var builtLanguage: AppLanguage?

@@ -831,8 +831,7 @@ enum CommandBarCatalog {
             keywords: bar.kindEmoji,
             icon: .symbol("face.smiling"),
             keepsBarOpen: true,
-<<<<<<< HEAD
-            run: { _ in CommandBarService.shared.setCategory(.emoji) }))
+            run: { _ in CommandBarService.shared.openEmojiGrid() }))
         // Leftover query text is cleared on entry, unlike the emoji row
         // above: a bookmark's title, host and folder never contain the
         // words "Chrome"/"Firefox"/"Safari" the way every emoji's own
@@ -868,9 +867,6 @@ enum CommandBarCatalog {
                 CommandBarService.shared.setCategory(.safariBookmarks)
                 CommandBarService.shared.query = ""
             }))
-=======
-            run: { _ in CommandBarService.shared.openEmojiGrid() }))
->>>>>>> 72f0b57494a87af5ddb699ee44ff2af1a16697eb
         if AppFeature.killProcess.isAvailable,
            UserDefaults.standard.bool(forKey: DefaultsKey.killProcessCommandBarEnabled) {
             let killStrings = FeatureStrings.killProcess(language)
