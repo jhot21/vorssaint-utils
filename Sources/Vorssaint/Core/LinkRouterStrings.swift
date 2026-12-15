@@ -60,8 +60,9 @@ extension FeatureStrings {
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
-        // No Slovak or Ukrainian translation yet, so these read in English.
-        case .sk, .uk: return .enUS
+        // No Czech, Slovak, Ukrainian or Catalan translation yet, so these read in English.
+        case .nl: return .nl
+        case .cs, .sk, .uk, .ca: return .enUS
         }
     }
 }
@@ -106,6 +107,46 @@ extension LinkRouterFeatureStrings {
         waitingFormat: "+%d waiting",
         save: "Save",
         cancel: "Cancel")
+
+    static let nl = LinkRouterFeatureStrings(
+        title: "Linkrouter",
+        hubDescription: "Kies welke browser elke link opent, door te vragen of met regels",
+        enabledToggle: "Links via Vorssaint routeren",
+        statusIsDefault: "Vorssaint is je standaardbrowser",
+        statusOtherFormat: "%@ is je standaardbrowser",
+        statusNotDefault: "Vorssaint is niet je standaardbrowser, dus links worden niet gerouteerd",
+        makeDefault: "Vorssaint als standaard instellen",
+        makeDefaultDevNote: "Niet beschikbaar in ontwikkelbuilds",
+        restoreDefault: "Vorige browser herstellen",
+        restoreFailed: "Kon je vorige browser niet herstellen. Kies er een in Systeeminstellingen.",
+        browsersHeader: "Browsers",
+        rescan: "Opnieuw scannen",
+        noBrowsers: "Geen browsers gevonden",
+        rulesHeader: "Regels",
+        rulesEmpty: "Nog geen regels. Houd ⌥ ingedrukt terwijl je een browser kiest om er een toe te voegen.",
+        rulesUnreadable: "Opgeslagen regels konden niet worden gelezen en worden genegeerd",
+        addRule: "Regel toevoegen",
+        patternLabel: "Patroon",
+        regexToggle: "Reguliere expressie",
+        advancedLabel: "Geavanceerd",
+        sourceAppLabel: "Alleen vanuit app",
+        anySourceApp: "Elke app",
+        browserLabel: "Openen in",
+        testLabel: "Een URL testen",
+        testMatchFormat: "Opent in %@",
+        testNoMatch: "Geen regel komt overeen, de kiezer verschijnt",
+        invalidRegex: "Ongeldige expressie",
+        tooSlow: "Te traag, uitgeschakeld",
+        browserMissing: "Browser niet geïnstalleerd",
+        openInBrowser: "Openen in browser",
+        pickerHeader: "Kiezer",
+        showURLLine: "Toon de link in de kiezer",
+        showUndoToast: "Bied ongedaan maken aan na het toevoegen van een regel",
+        ruleAddedFormat: "Regel toegevoegd voor %@",
+        undo: "Ongedaan maken",
+        waitingFormat: "+%d wachtend",
+        save: "Bewaar",
+        cancel: "Annuleer")
 
     static let ptBR = LinkRouterFeatureStrings(
         title: "Roteador de links",

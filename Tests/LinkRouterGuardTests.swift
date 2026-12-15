@@ -18,7 +18,6 @@ enum LinkRouterGuardTests {
         "UI/MenuPanel/MetricDetailView.swift": 1,
         "UI/MenuPanel/DiskSection.swift": 2,
         "UI/Cleaner/CleanerView.swift": 1,
-        "UI/Shelf/ShelfTilesView.swift": 1,
         "UI/Notch/NotchDownloadsView.swift": 1,
         "Services/QuickTools/RecentCaptureService.swift": 1,
         "Services/RadialMenu/RadialMenuService.swift": 1,
@@ -26,6 +25,7 @@ enum LinkRouterGuardTests {
         "Services/LinkRouter/LinkOpener.swift": 2,
         "Services/Wallpaper/WallpaperService.swift": 1,
         "Services/Homebrew/HomebrewManager.swift": 1,
+        "Services/Finder/FinderNewFileToolbarRecovery.swift": 1,
     ]
 
     static func run(_ suite: TestSuite) {
@@ -49,7 +49,7 @@ enum LinkRouterGuardTests {
                     if !window.contains("withApplicationAt") { bare[relative, default: 0] += 1 }
                 }
                 if line.contains("@Environment(\\.openURL)")
-                    || line.range(of: #"\bLink\("#, options: .regularExpression) != nil {
+                    || line.range(of: #"\bLink\((?!callback:)"#, options: .regularExpression) != nil {
                     openURLUses.append(relative)
                 }
             }

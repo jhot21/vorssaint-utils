@@ -3,8 +3,9 @@
 
 import Foundation
 
-/// English only, for every language: link transforms are a fork feature and
-/// follow the convention of not translating those into every language.
+/// English everywhere except Dutch, which the localization tests require to
+/// have its own catalog: link transforms are a fork feature and follow the
+/// convention of not translating those into every language.
 struct LinkTransformFeatureStrings {
     let searchPlaceholder: String
     let extractChip: String
@@ -60,7 +61,9 @@ struct LinkTransformFeatureStrings {
 }
 
 extension FeatureStrings {
-    static func linkTransform(_ language: AppLanguage) -> LinkTransformFeatureStrings { .enUS }
+    static func linkTransform(_ language: AppLanguage) -> LinkTransformFeatureStrings {
+        language == .nl ? .nl : .enUS
+    }
 }
 
 extension LinkTransformFeatureStrings {
@@ -115,5 +118,60 @@ extension LinkTransformFeatureStrings {
         ruleChipsDefault: "Use default",
         ruleRewriteLabel: "Rewrite",
         ruleRewriteNone: "None"
+    )
+}
+
+extension LinkTransformFeatureStrings {
+    static let nl = LinkTransformFeatureStrings(
+        searchPlaceholder: "Openen met…",
+        extractChip: "Bestemming ophalen",
+        cleanChip: "Opschonen",
+        rewritesHeader: "Herschrijven",
+        rewriteFailed: "Herschrijven mislukt, de oorspronkelijke link wordt gebruikt",
+        rewritePending: "Herschrijven…",
+        ruleAddedWithFormat: "Regel toegevoegd voor %@, met %@",
+        defaultChipsHeader: "Standaard toegepaste bewerkingen",
+        extractToggle: "Haal de bestemming uit doorverwijslinks",
+        cleanToggle: "Verwijder trackingparameters",
+        unshortenChip: "Uitklappen",
+        unshortenToggle: "Verkorte links omzetten (neemt contact op met de verkorter)",
+        unshortenNote: "De verkorter ziet de opvraging (je IP-adres en een algemene browseridentiteit) en kan die als klik tellen. Je netwerk kan zien met welke verkorter je contact opneemt.",
+        unshortenPending: "Omzetten…",
+        unshortenFailed: "Omzetten mislukt, de korte link wordt gebruikt",
+        unshortenNoRedirect: "De korte link verwees niet door",
+        shortenersHeader: "Hosts van korte links",
+        shortenersEmpty: "Geen eigen hosts.",
+        addShortener: "Host toevoegen",
+        shortenerSiteLabel: "Host",
+        shortenerAddedNote: "Toegevoegde hosts worden benaderd wanneer Uitklappen draait.",
+        genericExtractToggle: "Probeer op onbekende sites ook elke parameter met een link",
+        genericExtractNote: "Kan op sommige sites de verkeerde link kiezen. Standaard uit.",
+        wrappersHeader: "Doorverwijslinks",
+        wrappersEmpty: "Geen eigen doorverwijsregels.",
+        addWrapper: "Doorverwijsregel toevoegen",
+        wrapperSiteLabel: "Site",
+        wrapperParameterLabel: "Bestemmingsparameter",
+        builtInBadge: "Ingebouwd",
+        rewritesSettingsHeader: "Herschrijvingen",
+        rewritesEmpty: "Nog geen herschrijvingen. Een herschrijving kan links naar een andere site sturen, zoals een privacyvriendelijke front-end.",
+        addRewrite: "Herschrijving toevoegen",
+        rewriteNameLabel: "Naam",
+        rewriteSiteLabel: "Alleen op sites (optioneel)",
+        rewriteFindLabel: "Zoeken (regex)",
+        rewriteReplaceLabel: "Vervangen door ($1 voor groepen)",
+        rewriteKeyLabel: "Toets",
+        rewriteKeyInvalid: "Gebruik één ongebruikte letter. E, L, U en gangbare sneltoetsletters zijn bezet.",
+        rewriteTestLabel: "Testlink",
+        rewriteTestResultFormat: "Resultaat: %@",
+        rewriteTestNoChange: "Geen wijziging",
+        rewriteTestFailed: "Herschrijven mislukt",
+        urlLineModeLabel: "Linkregel",
+        urlLineOff: "Uit",
+        urlLineHostPath: "Host en pad",
+        urlLineFull: "Volledige link",
+        ruleChipsLabel: "Bewerkingen",
+        ruleChipsDefault: "Standaard gebruiken",
+        ruleRewriteLabel: "Herschrijven",
+        ruleRewriteNone: "Geen"
     )
 }
